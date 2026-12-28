@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fernweh zu zweit</title>
-<meta name="claude:search" content="Gemeinsamer Urlaubsplaner für zwei. Das Jahr ist eine gezeichnete Landschaft, über der jede Reise als Heißluftballon schwebt; dazu Brückentage, eine Ideenwand mit eigenen Fotos und Instagram-Links und ein Stapel mit Reisezielen zum Durchwischen. Bunt, im Stil alter Reiseposter. Auch: Jahresplaner, Reise-Moodboard, travel planner, trip matching.">
+<meta name="claude:search" content="Gemeinsamer Urlaubsplaner für zwei. Das Jahr ist eine gezeichnete Landschaft, über der jede Reise als Heißluftballon schwebt; dazu Brückentage, eine Ideenwand mit eigenen Fotos und Instagram-Links und drei Stapel zum Durchwischen: Orte, Aktivitäten und Vorlieben. Dazu durchgerechnete Reisevorschläge mit Anreise, Unterkunft, Tagesplan, Kosten und Quellen. Eine Auswertung zeigt, wie ähnlich beide reisen. Bunt, im Stil alter Reiseposter. Auch: Jahresplaner, Reise-Moodboard, travel planner, trip matching.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="stil.css"></head><body>
 <header class="top">
  <claude-header class="row1"><h1>Fernweh zu zweit</h1><button id="openset" class="ghost" type="button">Einstellungen</button></claude-header>
- <nav aria-label="Bereiche"><a href="#jahr">Unser Jahr</a><a href="#ideen">Ideenwand</a><a href="#entdecken">Entdecken</a></nav>
+ <nav aria-label="Bereiche"><a href="#jahr">Unser Jahr</a><a href="#ideen">Ideenwand</a><a href="#entdecken">Entdecken</a><a href="#wir">Wir zwei</a></nav>
 </header>
 <p id="banner" role="status" hidden></p>
 <main>
 <section id="v-jahr" aria-labelledby="yh">
  <div class="yhead"><div class="ynav"><button id="yprev" type="button" aria-label="Jahr zurück">‹</button><h2 id="yh"></h2><button id="ynext" type="button" aria-label="Jahr vor">›</button></div><dl id="ystats"></dl></div>
  <div class="pano" id="pano" tabindex="0" aria-label="Jahresübersicht, seitlich scrollbar"><div id="panoin"><div id="land"></div><div id="balloons"></div><div id="months"></div></div></div>
- <div class="band"><div class="mgrid"><div><h2 id="mh"></h2><p id="mhol" class="dim"></p><div id="wins"></div></div><div><h3 id="mih"></h3><div id="mideas"></div></div></div></div>
+ <div class="band"><h2 id="mh"></h2><p id="mhol" class="dim"></p><div id="moff"></div><div class="mgrid"><div><h3>Freie Tage</h3><div id="wins"></div></div><div><h3 id="mih"></h3><div id="mideas"></div></div></div><div id="yoff" hidden></div></div>
 </section>
 <section id="v-ideen" hidden aria-label="Ideenwand">
  <form id="cap" class="cap"><label for="capin">Was habt ihr gefunden?</label>
@@ -24,23 +24,32 @@
 </section>
 <section id="v-entdecken" hidden aria-label="Entdecken">
  <div class="disc"><div class="deckside">
-   <div class="filters"><select id="dmood" aria-label="Stimmung"></select><select id="dmonth" aria-label="Reisemonat"></select></div>
+   <div id="kinds" role="group" aria-label="Stapel"></div>
+   <div class="filters" id="ofil"><select id="dmood" aria-label="Stimmung"></select><select id="dmonth" aria-label="Reisemonat"></select></div>
    <div id="deck"></div>
-   <div class="vote"><button id="no" class="line" type="button">Eher nicht</button><button id="undo" class="ghost2" type="button">Zurück</button><button id="yes" class="go" type="button">Will ich hin</button></div>
-   <p id="dcount" class="dim"></p></div>
-  <form id="ask" class="ask"><h2>Lasst euch was ausdenken</h2><p>Claude schlägt Reisen vor, die zu dem passen, was schon an eurer Wand hängt.</p>
+   <div class="vote"><button id="no" type="button"></button><button id="mid" type="button"></button><button id="yes" type="button"></button></div>
+   <div class="under"><p id="dcount"></p><button id="undo" type="button" hidden>Letzte zurücknehmen</button></div>
+   <form id="own"><label for="ownin">Fehlt was?</label><div class="capr"><input id="ownin" maxlength="80" autocomplete="off" placeholder="Eigene Aktivität"><button class="line">In den Stapel</button></div><button type="button" id="ownai" class="line">Neue von Claude</button></form></div>
+  <form id="ask" class="ask"><h2>Lasst euch was ausdenken</h2><p>Claude schlägt Reisen vor, die zu dem passen, was ihr mögt und was schon an eurer Wand hängt.</p>
    <label for="awish">Worauf habt ihr Lust?</label><textarea id="awish" rows="3" placeholder="Irgendwo mit gutem Essen, nicht überlaufen, ohne Flug"></textarea>
    <div class="chips" id="apre"><button type="button" class="chip">Mit dem Zug statt Flug</button><button type="button" class="chip">Warm, wenn hier Winter ist</button><button type="button" class="chip">Langes Wochenende mit gutem Essen</button><button type="button" class="chip">Hütte ohne Nachbarn</button><button type="button" class="chip">Einmal richtig weit weg</button></div>
    <div class="two"><div><label for="amonth">Wann</label><select id="amonth"></select></div><div><label for="anights">Nächte</label><input id="anights" type="number" min="1" max="60" inputmode="numeric" placeholder="egal"></div></div>
    <button class="go" type="submit" id="abtn">Vorschläge holen</button><p id="astat" class="dim" role="status"></p><div id="ares"></div></form>
  </div>
 </section>
+<section id="v-wir" hidden aria-labelledby="wh">
+ <div class="whead"><div><h2 id="wh"></h2><div id="wsub"></div></div></div>
+ <div class="band wir"><div id="wa"></div><div id="ws"></div><div id="wd" hidden></div></div>
+</section>
 </main>
 <dialog id="trip" aria-labelledby="t-title"></dialog>
+<dialog id="akt" aria-labelledby="akh"></dialog>
+<dialog id="offer" aria-labelledby="oh"></dialog>
+<dialog id="res" aria-labelledby="rh"></dialog>
 <dialog id="plan" aria-labelledby="ph"></dialog>
 <dialog id="crop" aria-labelledby="ch"></dialog>
 <dialog id="set" aria-labelledby="sh"></dialog>
 <dialog id="match" aria-labelledby="mah"></dialog>
 <div id="toast" role="status"></div>
-<script src="ziele.js"></script><script src="bilder.js"></script><script src="kalender.js"></script><script src="app.js"></script>
+<script src="ziele.js"></script><script src="geschmack.js"></script><script src="bilder.js"></script><script src="vorschlag.js"></script><script src="kalender.js"></script><script src="app.js"></script>
 </body></html>
